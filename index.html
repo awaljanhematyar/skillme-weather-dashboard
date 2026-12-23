@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Weather Dashboard — SkillMe Week 1</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="dashboard">
+<header class="header">
+<h1>Weather Dashboard</h1>
+<p>Static layout built with HTML, CSS and JavaScript for SkillMe Full Stack Week 1.</p>
+</header>
+<form class="search-form" id="search-form">
+<label for="city-input">City name</label>
+<div class="search-row">
+<input id="city-input" name="city" type="text" placeholder="Search a city, for example Kabul" autocomplete="off">
+<button type="submit">Search</button>
+</div>
+</form>
+<section class="current-card" aria-label="Current weather">
+<div>
+<p class="city" id="city-name">Kabul</p>
+<p class="condition">Sunny and clear</p>
+<p class="feels">Feels like 16°C · Humidity 28% · Wind 12 km/h</p>
+</div>
+<div class="current-temp"><span class="icon" aria-hidden="true">☀️</span><strong>18°C</strong></div>
+</section>
+<section aria-label="7 day forecast">
+<h2>7-Day Forecast</h2>
+<div class="forecast-row" id="forecast-row"></div>
+</section>
+</main>
+<script src="script.js"></script>
+</body>
+</html>
