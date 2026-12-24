@@ -1,27 +1,39 @@
-:root{--bg:#0f2a43;--card:#ffffff;--ink:#16324f;--muted:#5b7186;--accent:#f59e0b;--accent2:#0ea5e9;--radius:20px}
+:root{--bg:#0f2a43;--card:#ffffff;--ink:#16324f;--muted:#5b7186;--accent:#f59e0b;--accent2:#0ea5e9;--line:#d7e3ee;--radius:20px}
 *{box-sizing:border-box}
 body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;background:linear-gradient(160deg,var(--bg),#164e7a);color:var(--ink);min-height:100vh}
-.dashboard{max-width:1080px;margin:0 auto;padding:40px 20px 56px}
+.dashboard{max-width:1080px;margin:0 auto;padding:40px 20px 48px}
 .header{color:#fff;margin-bottom:24px}
+.eyebrow{margin:0 0 6px;font-size:.85rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#fbbf24}
 .header h1{margin:0 0 8px;font-size:clamp(2rem,5vw,3.2rem)}
-.header p{margin:0;color:#cfe6f5}
-.search-form{background:var(--card);border-radius:var(--radius);padding:20px;margin-bottom:20px;box-shadow:0 18px 40px rgba(0,0,0,.18)}
-.search-form label{font-weight:700;display:block;margin-bottom:10px}
-.search-row{display:flex;gap:12px;flex-wrap:wrap}
-.search-row input{flex:1;min-width:220px;padding:14px 16px;border:2px solid #d7e3ee;border-radius:12px;font-size:1rem}
-.search-row button{padding:14px 28px;border:0;border-radius:12px;background:var(--accent);color:#1f2937;font-weight:800;cursor:pointer}
+.header p{margin:0;color:#cfe6f5;max-width:640px;line-height:1.55}
+.controls{background:var(--card);border-radius:var(--radius);padding:20px;margin-bottom:20px;box-shadow:0 18px 40px rgba(0,0,0,.18);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.controls-label{margin:0 0 10px;font-weight:700}
+.city-selector{display:flex;gap:10px;flex-wrap:wrap}
+.city-btn{padding:11px 20px;border:2px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);font-size:1rem;font-weight:600;cursor:pointer;transition:border-color .15s,background .15s,color .15s}
+.city-btn:hover{border-color:var(--accent2)}
+.city-btn.active{background:var(--accent);border-color:var(--accent);color:#1f2937;font-weight:800}
+.unit-toggle{display:flex;border:2px solid var(--line);border-radius:999px;overflow:hidden}
+.unit-btn{padding:11px 22px;border:0;background:#fff;color:var(--muted);font-size:1rem;font-weight:700;cursor:pointer}
+.unit-btn.active{background:var(--accent2);color:#fff}
+.city-btn:focus-visible,.unit-btn:focus-visible{outline:3px solid rgba(14,165,233,.45);outline-offset:2px}
 .current-card{background:linear-gradient(135deg,#fff7e6,#e0f2fe);border-radius:var(--radius);padding:32px;display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;box-shadow:0 18px 40px rgba(0,0,0,.18)}
 .city{font-size:2.2rem;font-weight:800;margin:0}
-.condition{font-size:1.15rem;margin:8px 0;color:var(--muted)}
-.feels{margin:0;color:var(--muted)}
+.condition{font-size:1.15rem;margin:8px 0 20px;color:var(--muted)}
+.stats{display:flex;gap:14px;flex-wrap:wrap}
+.stat{background:rgba(255,255,255,.75);border:1px solid rgba(215,227,238,.9);border-radius:14px;padding:12px 16px;min-width:118px}
+.stat-label{display:block;font-size:.8rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.stat strong{font-size:1.15rem}
 .current-temp{display:flex;align-items:center;gap:16px}
 .current-temp .icon{font-size:4rem}
 .current-temp strong{font-size:4rem;line-height:1}
 h2{color:#fff;margin:32px 0 16px}
-.forecast-row{display:flex;gap:14px;overflow-x:auto;padding-bottom:10px}
-.forecast-card{background:var(--card);border-radius:16px;padding:20px 16px;min-width:132px;flex:1;text-align:center;box-shadow:0 12px 28px rgba(0,0,0,.16)}
+.forecast-row{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+.forecast-card{background:var(--card);border-radius:16px;padding:20px 14px;text-align:center;box-shadow:0 12px 28px rgba(0,0,0,.16)}
 .forecast-card .day{font-weight:800;margin:0 0 10px}
-.forecast-card .icon{font-size:2.2rem;display:block;margin-bottom:10px}
+.forecast-card .icon{font-size:2.2rem;display:block;margin-bottom:8px}
+.forecast-condition{margin:0 0 10px;color:var(--muted);font-size:.92rem}
 .forecast-card .temps{margin:0;color:var(--muted)}
 .forecast-card .temps strong{color:var(--ink)}
-@media(max-width:640px){.current-card{padding:24px}.current-temp strong{font-size:3rem}}
+.note{color:#cfe6f5;font-size:.92rem;line-height:1.55;margin:24px 0 0}
+@media(max-width:760px){.forecast-row{grid-template-columns:repeat(2,1fr)}.forecast-card:last-child{grid-column:span 2}}
+@media(max-width:640px){.current-card{padding:24px}.current-temp strong{font-size:3rem}.controls{flex-direction:column}}

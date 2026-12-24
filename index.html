@@ -3,34 +3,46 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Weather Dashboard — SkillMe Week 1</title>
+<title>Weather Dashboard — SkillMe Week 2</title>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <main class="dashboard">
 <header class="header">
+<p class="eyebrow">SkillMe Full Stack · Week 2</p>
 <h1>Weather Dashboard</h1>
-<p>Static layout built with HTML, CSS and JavaScript for SkillMe Full Stack Week 1.</p>
+<p>Rendering weather data with JavaScript — pick a city and watch the page update. Sample mock data, no API yet.</p>
 </header>
-<form class="search-form" id="search-form">
-<label for="city-input">City name</label>
-<div class="search-row">
-<input id="city-input" name="city" type="text" placeholder="Search a city, for example Kabul" autocomplete="off">
-<button type="submit">Search</button>
-</div>
-</form>
-<section class="current-card" aria-label="Current weather">
+<section class="controls" aria-label="Weather controls">
 <div>
-<p class="city" id="city-name">Kabul</p>
-<p class="condition">Sunny and clear</p>
-<p class="feels">Feels like 16°C · Humidity 28% · Wind 12 km/h</p>
+<p class="controls-label" id="city-label">Choose a city</p>
+<div class="city-selector" id="city-selector" role="group" aria-labelledby="city-label"></div>
 </div>
-<div class="current-temp"><span class="icon" aria-hidden="true">☀️</span><strong>18°C</strong></div>
+<div>
+<p class="controls-label" id="unit-label">Temperature unit</p>
+<div class="unit-toggle" role="group" aria-labelledby="unit-label">
+<button type="button" class="unit-btn active" data-unit="C" aria-pressed="true">°C</button>
+<button type="button" class="unit-btn" data-unit="F" aria-pressed="false">°F</button>
+</div>
+</div>
 </section>
-<section aria-label="7 day forecast">
-<h2>7-Day Forecast</h2>
+<section class="current-card" aria-label="Current weather" aria-live="polite">
+<div class="current-main">
+<p class="city" id="city-name">Kabul</p>
+<p class="condition" id="condition">Sunny and clear</p>
+<div class="stats">
+<div class="stat"><span class="stat-label">Feels like</span><strong id="feels-like">16°C</strong></div>
+<div class="stat"><span class="stat-label">Humidity</span><strong id="humidity">28%</strong></div>
+<div class="stat"><span class="stat-label">Wind speed</span><strong id="wind">12 km/h</strong></div>
+</div>
+</div>
+<div class="current-temp"><span class="icon" id="current-icon" aria-hidden="true">☀️</span><strong id="temperature">18°C</strong></div>
+</section>
+<section aria-label="5 day forecast">
+<h2>5-Day Forecast</h2>
 <div class="forecast-row" id="forecast-row"></div>
 </section>
+<p class="note">All weather values on this page are sample mock data stored in a JavaScript object. A real weather API comes in a later week.</p>
 </main>
 <script src="script.js"></script>
 </body>
