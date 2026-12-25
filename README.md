@@ -1,8 +1,16 @@
-# Weather Dashboard — SkillMe Full Stack Weeks 1–2
+# WeatherNow — SkillMe Full Stack Weeks 1–3
 
 Weather dashboard built with HTML, CSS and JavaScript for the SkillMe Full Stack Engineer internship.
 
 **Live:** https://awaljanhematyar.github.io/skillme-weather-dashboard/
+
+## Week 3 — Live Weather from the Open-Meteo API
+- Search any city: the name is converted to coordinates with the Open-Meteo geocoding API, then current weather and a 7-day forecast are fetched from the forecast API (free, no API key)
+- Two chained async functions, `getCoordinates(city)` and `getWeather(lat, lon)`, using `fetch` with `async/await` and `response.ok` checks
+- API JSON is mapped into the Week 2 data shape, so the existing render functions still work; `getWeatherEmoji` / `getWeatherCondition` translate Open-Meteo `weather_code` numbers
+- Loading state ("Loading...", Search disabled while fetching), "City not found" for unknown cities, and a friendly error message on network failure (try/catch)
+- °C / °F toggle converts all live temperatures; quick-city buttons for Kabul, Herat, Kandahar and Mazar-i-Sharif
+- Optional stretch included: "Use my location" button using `navigator.geolocation`, skipping geocoding
 
 ## Week 2 — Rendering Weather Data with JavaScript
 - Weather for 4 Afghan cities (Kabul, Herat, Kandahar, Mazar-i-Sharif) stored in a JavaScript array of objects — each city has temperature, feels-like, condition, humidity, wind speed and a 5-day forecast
