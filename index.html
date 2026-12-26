@@ -3,53 +3,73 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>WeatherNow — Live Weather Dashboard · SkillMe Week 3</title>
+<title>WeatherNow — Live Weather Dashboard · SkillMe Week 4</title>
+<meta name="description" content="Live weather dashboard with saved cities, built for the SkillMe Full Stack Engineer internship.">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <main class="dashboard">
-<header class="header">
-<p class="eyebrow">SkillMe Full Stack · Week 3</p>
-<h1>WeatherNow</h1>
-<p>Live weather from the Open-Meteo API — search any city in the world and see its current weather plus a 7-day forecast.</p>
-</header>
-<section class="controls" aria-label="Weather controls">
-<div class="search-block">
-<label class="controls-label" for="city-input">Search a city</label>
-<form class="search-form" id="search-form">
-<input type="search" id="city-input" placeholder="e.g. Kabul, London, Tokyo" autocomplete="off" required>
-<button type="submit" class="search-btn" id="search-btn">Search</button>
-<button type="button" class="location-btn" id="location-btn">Use my location</button>
-</form>
-<p class="controls-label quick-label" id="city-label">Quick cities</p>
-<div class="city-selector" id="city-selector" role="group" aria-labelledby="city-label"></div>
-</div>
-<div>
-<p class="controls-label" id="unit-label">Temperature unit</p>
-<div class="unit-toggle" role="group" aria-labelledby="unit-label">
-<button type="button" class="unit-btn active" data-unit="C" aria-pressed="true">°C</button>
-<button type="button" class="unit-btn" data-unit="F" aria-pressed="false">°F</button>
-</div>
-</div>
-</section>
-<p class="status" id="status" role="status" aria-live="polite" hidden></p>
-<section class="current-card" aria-label="Current weather" aria-live="polite">
-<div class="current-main">
-<p class="city" id="city-name">Kabul</p>
-<p class="condition" id="condition">Loading live weather…</p>
-<div class="stats">
-<div class="stat"><span class="stat-label">Feels like</span><strong id="feels-like">—</strong></div>
-<div class="stat"><span class="stat-label">Humidity</span><strong id="humidity">—</strong></div>
-<div class="stat"><span class="stat-label">Wind speed</span><strong id="wind">—</strong></div>
-</div>
-</div>
-<div class="current-temp"><span class="icon" id="current-icon" aria-hidden="true">🌍</span><strong id="temperature">—</strong></div>
-</section>
-<section aria-label="7 day forecast">
-<h2>7-Day Forecast</h2>
-<div class="forecast-row" id="forecast-row"></div>
-</section>
-<p class="note">Live data from the free Open-Meteo API (no API key needed): the city name is first converted to coordinates with the geocoding API, then current weather and the 7-day forecast are fetched for those coordinates.</p>
+  <header class="header">
+    <p class="eyebrow">SkillMe Full Stack · Week 4</p>
+    <h1>WeatherNow</h1>
+    <p>Live weather from the Open-Meteo API — search any city, save your favourites, and see current conditions plus a 7-day forecast.</p>
+  </header>
+
+  <section class="controls" aria-label="Weather controls">
+    <div class="search-block">
+      <form class="search-form" id="search-form">
+        <label class="controls-label" for="city-input">Search a city</label>
+        <div class="search-row">
+          <input type="search" id="city-input" placeholder="e.g. Kabul, London, Tokyo" autocomplete="off" required>
+          <button type="submit" class="search-btn" id="search-btn">Search</button>
+          <button type="button" class="location-btn" id="location-btn">Use my location</button>
+        </div>
+      </form>
+      <p class="controls-label quick-label" id="city-label">Quick cities</p>
+      <div class="city-selector" id="city-selector" role="group" aria-labelledby="city-label"></div>
+    </div>
+    <div>
+      <p class="controls-label" id="unit-label">Temperature unit</p>
+      <div class="unit-toggle" role="group" aria-labelledby="unit-label">
+        <button type="button" class="unit-btn active" data-unit="C" aria-pressed="true">°C</button>
+        <button type="button" class="unit-btn" data-unit="F" aria-pressed="false">°F</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="saved" aria-labelledby="saved-heading">
+    <div class="saved-head">
+      <h2 id="saved-heading">Saved cities</h2>
+      <button type="button" class="save-btn" id="save-btn" disabled>Save current city</button>
+    </div>
+    <p class="saved-empty" id="saved-empty">No saved cities yet. Search for a city, then save it here — your list stays after refresh.</p>
+    <ul class="saved-list" id="saved-list"></ul>
+  </section>
+
+  <p class="status" id="status" role="status" aria-live="polite" hidden></p>
+  <div class="retry-row" id="retry-row" hidden>
+    <button type="button" class="retry-btn" id="retry-btn">Retry</button>
+  </div>
+
+  <section class="current-card" aria-label="Current weather" aria-live="polite" aria-busy="false" id="current-card">
+    <div class="current-main">
+      <p class="city" id="city-name">Kabul</p>
+      <p class="condition" id="condition">Loading live weather…</p>
+      <div class="stats">
+        <div class="stat"><span class="stat-label">Feels like</span><strong id="feels-like">—</strong></div>
+        <div class="stat"><span class="stat-label">Humidity</span><strong id="humidity">—</strong></div>
+        <div class="stat"><span class="stat-label">Wind speed</span><strong id="wind">—</strong></div>
+      </div>
+    </div>
+    <div class="current-temp"><span class="icon" id="current-icon" aria-hidden="true">🌍</span><strong id="temperature">—</strong></div>
+  </section>
+
+  <section aria-label="7 day forecast">
+    <h2 class="forecast-heading">7-Day Forecast</h2>
+    <div class="forecast-row" id="forecast-row"></div>
+  </section>
+
+  <p class="note">Live data from the free Open-Meteo API (no API key needed, so there is no key to expose): the city name is first converted to coordinates with the geocoding API, then current weather and the 7-day forecast are fetched for those coordinates. Saved cities (name + coordinates) are stored in your browser with localStorage.</p>
 </main>
 <script src="script.js"></script>
 </body>
